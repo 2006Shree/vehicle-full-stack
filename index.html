@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DriveEase car and two-wheeler rental system">
+    <title>DriveEase | Vehicle Rental System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+
+<header class="header">
+    <nav class="navbar container">
+        <a href="#home" class="logo">Drive<span>Ease</span></a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation"
+                aria-expanded="false">☰</button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#vehicles">Vehicles</a></li>
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <button class="btn btn-outline" id="loginButton" type="button">Login</button>
+            <button class="btn btn-primary" id="signupButton" type="button">Sign Up</button>
+        </div>
+    </nav>
+</header>
+
+<main>
+    <!-- Home -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <span class="eyebrow">YOUR JOURNEY, YOUR WAY</span>
+                <h1>Find the perfect ride for <span>every journey.</span></h1>
+                <p>Rent cars, bikes, and scooters with a simple and convenient booking experience.</p>
+
+                <div class="hero-actions">
+                    <a href="#vehicles" class="btn btn-primary">Explore Vehicles</a>
+                    <a href="#how-it-works" class="btn btn-outline">How It Works</a>
+                </div>
+
+                <div class="hero-stats">
+                    <div><strong>8+</strong><span>Vehicle Options</span></div>
+                    <div><strong>2</strong><span>Vehicle Types</span></div>
+                    <div><strong>Easy</strong><span>Online Booking</span></div>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <img
+                    src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=85"
+                    alt="Car ready for a journey">
+                <div class="floating-card">
+                    <span class="floating-icon">✓</span>
+                    <div>
+                        <strong>Your next ride awaits</strong>
+                        <p>Choose. Book. Go.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search -->
+    <section class="search-section container">
+        <form class="search-panel" id="searchForm">
+            <div class="form-field">
+                <label for="location">Pickup Location</label>
+                <input id="location" type="text" placeholder="Enter your city" required>
+            </div>
+
+            <div class="form-field">
+                <label for="pickupDate">Pickup Date</label>
+                <input id="pickupDate" type="date" required>
+            </div>
+
+            <div class="form-field">
+                <label for="returnDate">Return Date</label>
+                <input id="returnDate" type="date" required>
+            </div>
+
+            <button class="btn btn-primary" type="submit">Find Vehicles</button>
+        </form>
+    </section>
+
+    <!-- Categories -->
+    <section class="section container" id="categories">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">CHOOSE YOUR RIDE</span>
+                <h2>Browse by category</h2>
+                <p>Choose a ride that fits your journey and budget.</p>
+            </div>
+        </div>
+
+        <div class="category-grid">
+            <button type="button" class="category-card active" data-category="All">
+                <span class="category-icon">🚘</span>
+                <strong>All Vehicles</strong>
+                <small>Cars, bikes and scooters</small>
+            </button>
+
+            <button type="button" class="category-card" data-category="Hatchback">
+                <span class="category-icon">🚗</span>
+                <strong>Hatchbacks</strong>
+                <small>Compact city cars</small>
+            </button>
+
+            <button type="button" class="category-card" data-category="SUV">
+                <span class="category-icon">🚙</span>
+                <strong>SUVs</strong>
+                <small>Space and comfort</small>
+            </button>
+
+            <button type="button" class="category-card" data-category="Luxury">
+                <span class="category-icon">✨</span>
+                <strong>Luxury</strong>
+                <small>Premium rides</small>
+            </button>
+
+            <button type="button" class="category-card" data-category="Electric">
+                <span class="category-icon">⚡</span>
+                <strong>Electric</strong>
+                <small>Electric vehicles</small>
+            </button>
+
+            <button type="button" class="category-card" data-category="Two-Wheeler">
+                <span class="category-icon">🏍️</span>
+                <strong>Two-Wheelers</strong>
+                <small>Bikes and scooters</small>
+            </button>
+        </div>
+    </section>
+
+    <!-- Vehicle Listings -->
+    <section class="vehicles-section" id="vehicles">
+        <div class="container">
+            <div class="section-heading vehicle-heading">
+                <div>
+                    <span class="eyebrow">OUR COLLECTION</span>
+                    <h2>Available vehicles</h2>
+                    <p>Find your next ride from our collection.</p>
+                </div>
+
+                <div class="sort-wrapper">
+                    <label for="sortSelect">Sort by:</label>
+                    <select id="sortSelect">
+                        <option value="recommended">Recommended</option>
+                        <option value="low">Price: Low to High</option>
+                        <option value="high">Price: High to Low</option>
+                        <option value="name">Name: A to Z</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="vehicle-summary">
+                <span id="vehicleCount">8 vehicles available</span>
+                <button type="button" id="resetFilters" class="text-button">Reset filters</button>
+            </div>
+
+            <div class="vehicle-grid" id="vehicleGrid"></div>
+
+            <p class="empty-message" id="emptyMessage" hidden>
+                No vehicles found. Try a different category.
+            </p>
+        </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="section container" id="benefits">
+        <div class="section-heading centered">
+            <span class="eyebrow">WHY DRIVE EASE?</span>
+            <h2>Rental made simple</h2>
+            <p>A convenient experience from selection to booking.</p>
+        </div>
+
+        <div class="benefit-grid">
+            <article class="benefit-card">
+                <div class="benefit-icon">💰</div>
+                <h3>Clear Pricing</h3>
+                <p>Check the daily rental price and estimated booking total.</p>
+            </article>
+
+            <article class="benefit-card">
+                <div class="benefit-icon">📱</div>
+                <h3>Easy Booking</h3>
+                <p>Choose a vehicle and submit your booking details.</p>
+            </article>
+
+            <article class="benefit-card">
+                <div class="benefit-icon">🏍️</div>
+                <h3>More Choices</h3>
+                <p>Select from cars, motorcycles and scooters.</p>
+            </article>
+
+            <article class="benefit-card">
+                <div class="benefit-icon">💳</div>
+                <h3>Payment Options</h3>
+                <p>Choose cash or an online payment method.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="steps-section" id="how-it-works">
+        <div class="container">
+            <div class="section-heading centered">
+                <span class="eyebrow">THREE SIMPLE STEPS</span>
+                <h2>How it works</h2>
+                <p>Book your vehicle in just a few steps.</p>
+            </div>
+
+            <div class="steps-grid">
+                <article class="step-card">
+                    <span class="step-number">01</span>
+                    <h3>Choose your ride</h3>
+                    <p>Browse cars, motorcycles, and scooters.</p>
+                </article>
+
+                <article class="step-card">
+                    <span class="step-number">02</span>
+                    <h3>Enter your details</h3>
+                    <p>Choose dates, pickup location, and payment method.</p>
+                </article>
+
+                <article class="step-card">
+                    <span class="step-number">03</span>
+                    <h3>Confirm your booking</h3>
+                    <p>Confirm your details and review the booking summary.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section container">
+        <div>
+            <span class="eyebrow">READY TO HIT THE ROAD?</span>
+            <h2>Your next adventure starts here.</h2>
+            <p>Choose your ride and get started.</p>
+        </div>
+        <a href="#vehicles" class="btn btn-light">Browse Vehicles →</a>
+    </section>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container footer-content">
+        <div>
+            <a href="#home" class="logo">Drive<span>Ease</span></a>
+            <p>Your journey, made easier.</p>
+        </div>
+
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#vehicles">Vehicles</a>
+            <a href="#categories">Categories</a>
+            <a href="#how-it-works">How It Works</a>
+            <button type="button" class="footer-button" id="footerLogin">Login</button>
+        </div>
+    </div>
+
+    <div class="container copyright">
+        <p>© <span id="currentYear"></span> DriveEase. College project demonstration.</p>
+    </div>
+</footer>
+
+<!-- Login / Signup Modal -->
+<div class="modal" id="authModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close="authModal"></div>
+
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+        <button class="modal-close" type="button" data-close="authModal" aria-label="Close">×</button>
+
+        <span class="eyebrow">WELCOME TO DRIVE EASE</span>
+        <h2 id="authTitle">Welcome back!</h2>
+        <p class="modal-description" id="authDescription">Log in to your account.</p>
+
+        <div class="auth-tabs">
+            <button type="button" id="showLogin" class="auth-tab active">Login</button>
+            <button type="button" id="showSignup" class="auth-tab">Sign Up</button>
+        </div>
+
+        <form id="authForm">
+            <div class="form-field" id="authNameField" hidden>
+                <label for="authName">Full Name</label>
+                <input id="authName" type="text" autocomplete="name" placeholder="Your full name">
+            </div>
+
+            <div class="form-field">
+                <label for="authEmail">Email Address</label>
+                <input id="authEmail" type="email" autocomplete="email"
+                       placeholder="you@example.com" required>
+            </div>
+
+            <div class="form-field">
+                <label for="authPassword">Password</label>
+                <input id="authPassword" type="password" autocomplete="current-password"
+                       minlength="6" placeholder="At least 6 characters" required>
+            </div>
+
+            <button class="btn btn-primary full-width" id="authSubmit" type="submit">Login</button>
+        </form>
+
+        <p class="auth-note">
+            Demo only: do not enter a real password. This sample stores demo credentials in your browser.
+        </p>
+    </div>
+</div>
+
+<!-- Booking Modal -->
+<div class="modal" id="bookingModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close="bookingModal"></div>
+
+    <div class="modal-content booking-modal-content" role="dialog"
+         aria-modal="true" aria-labelledby="bookingTitle">
+        <button class="modal-close" type="button" data-close="bookingModal"
+                aria-label="Close">×</button>
+
+        <span class="eyebrow">RESERVE YOUR RIDE</span>
+        <h2 id="bookingTitle">Complete your booking</h2>
+        <p class="modal-description">Provide your details and confirm your choices.</p>
+
+        <div class="booking-vehicle" id="bookingVehicle"></div>
+
+        <form id="bookingForm">
+            <div class="form-field">
+                <label for="customerName">Full Name</label>
+                <input id="customerName" type="text" autocomplete="name"
+                       placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-field">
+                <label for="customerEmail">Email Address</label>
+                <input id="customerEmail" type="email" autocomplete="email"
+                       placeholder="you@example.com" required>
+            </div>
+
+            <div class="form-field">
+                <label for="customerPhone">Phone Number</label>
+                <input id="customerPhone" type="tel" autocomplete="tel"
+                       pattern="[0-9+\-\s()]{7,20}" placeholder="Enter your phone number" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-field">
+                    <label for="bookingPickup">Pickup Date</label>
+                    <input id="bookingPickup" type="date" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="bookingReturn">Return Date</label>
+                    <input id="bookingReturn" type="date" required>
+                </div>
+            </div>
+
+            <div class="form-field">
+                <label for="bookingLocation">Pickup Location</label>
+                <input id="bookingLocation" type="text"
+                       placeholder="Enter pickup location" required>
+            </div>
+
+            <!-- Payment -->
+            <div class="form-field">
+                <label>Payment Method</label>
+                <div class="payment-options">
+                    <label class="payment-option">
+                        <input type="radio" name="paymentMethod" value="Cash" checked>
+                        <span>💵 Cash</span>
+                    </label>
+
+                    <label class="payment-option">
+                        <input type="radio" name="paymentMethod" value="Online">
+                        <span>📱 Online Payment</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-field" id="onlinePaymentField" hidden>
+                <label for="onlineProvider">Select Online Payment App</label>
+                <select id="onlineProvider">
+                    <option value="">Choose a payment app</option>
+                    <option value="PhonePe">PhonePe</option>
+                    <option value="Google Pay">Google Pay (GPay)</option>
+                </select>
+                <small class="field-note">
+                    Demo selection only. No money will be transferred.
+                </small>
+            </div>
+
+            <!-- Age and Terms -->
+            <div class="terms-box">
+                <label class="checkbox-label">
+                    <input id="ageConfirm" type="checkbox" required>
+                    <span>I confirm that I am <strong>18 years of age or older</strong>.</span>
+                </label>
+
+                <label class="checkbox-label">
+                    <input id="termsConfirm" type="checkbox" required>
+                    <span>
+                        I agree to the
+                        <button type="button" class="inline-link" id="viewTerms">Terms and Conditions</button>.
+                    </span>
+                </label>
+            </div>
+
+            <div class="price-summary">
+                <span>Estimated rental total</span>
+                <strong id="estimatedTotal">₹0</strong>
+                <small id="priceBreakdown">Select pickup and return dates.</small>
+            </div>
+
+            <button type="submit" class="btn btn-primary full-width">Confirm Booking</button>
+        </form>
+    </div>
+</div>
+
+<!-- Terms and Conditions -->
+<div class="modal" id="termsModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close="termsModal"></div>
+
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
+        <button class="modal-close" type="button" data-close="termsModal"
+                aria-label="Close">×</button>
+
+        <span class="eyebrow">PLEASE READ</span>
+        <h2 id="termsTitle">Terms and Conditions</h2>
+
+        <div class="terms-content">
+            <p><strong>1. Minimum age:</strong> Customers must be at least 18 years old to submit a booking in this demonstration. Actual rental providers may impose higher minimum ages.</p>
+            <p><strong>2. Valid documents:</strong> Customers must possess a valid driving licence for the selected vehicle and comply with applicable laws.</p>
+            <p><strong>3. Booking details:</strong> Customers are responsible for entering correct contact information, pickup locations, and rental dates.</p>
+            <p><strong>4. Rental charges:</strong> The displayed amount is an estimate based on the selected vehicle's daily rate and rental duration. Taxes, deposits, insurance, and other fees are not included.</p>
+            <p><strong>5. Payment:</strong> Cash, PhonePe, and Google Pay are demonstration selections only. No actual payment is collected by this website.</p>
+            <p><strong>6. Vehicle use:</strong> Customers should follow traffic laws and the rental provider's actual terms for vehicle use, damage, return, and cancellation.</p>
+            <p><strong>7. Demo website:</strong> This college project does not create a real rental contract or guarantee vehicle availability.</p>
+        </div>
+
+        <button type="button" class="btn btn-primary full-width" id="acceptTerms">
+            I Understand
+        </button>
+    </div>
+</div>
+
+<!-- Notification -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
